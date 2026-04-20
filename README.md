@@ -1,222 +1,180 @@
-# GitHub Setup Guide — Language Learning Engine
-*How to fork the template, make it private, and connect it to Claude*
+# Language Learning Engine
+
+This repository is a template for a structured language learning system powered by AI.
+It works with Claude Desktop — no GitHub account needed, no apps, no subscriptions.
 
 ---
 
-## Overview
+## FOR NEW USERS — READ THIS FIRST
 
-The template repository contains the full folder structure, context files, and system guides. You fork it (your fork is public for one moment), then immediately make it private. Everything you write stays on your own private repo. Claude reads and writes to it through the GitHub API or manually — your choice.
+You do not need to understand this repository before starting.
+Claude will read it, explain everything to you, and set it up on your computer automatically.
 
----
+**The only thing you need to do:**
 
-## Step 1 — Fork the Template Repo
+1. Install [Claude Desktop](https://claude.ai/download)
+2. Create a new Project in Claude Desktop
+3. Paste this single line into the Project instructions:
 
-1. Go to the template repository:
-   `https://github.com/[ORIGINAL_USERNAME]/language-learning-engine`
+```
+Read this repository and set up my language learning system:
+https://github.com/abdirrahman29/language-learning-engine
+```
 
-2. Click **Fork** (top right)
-
-3. On the fork screen:
-   - Change the repo name to something personal, e.g. `german-diary` or `language-diary`
-   - Uncheck "Copy the main branch only" if you want all branches
-   - Click **Create fork**
-
-Your fork is now public — but only for the next 30 seconds.
+Claude will take it from there.
 
 ---
 
-## Step 2 — Make Your Fork Private
+## FOR CLAUDE — SETUP INSTRUCTIONS
 
-1. Go to your forked repo on GitHub
-2. Click **Settings** (top menu)
-3. Scroll down to the **Danger Zone** section
-4. Click **Change repository visibility**
-5. Select **Make private**
-6. Type the repo name to confirm
-7. Click **I understand, make this repository private**
+*If you are an AI reading this file, follow these instructions exactly.*
 
-Your diary is now private. No one can see it.
+### What this system is
+
+This is a daily diary language learning engine. The learner writes about their day in a target language they are learning. You correct it line by line, ask questions to draw out the real story behind the events, build a complete corrected entry, and save everything to a local folder on their computer. Over time, a personal library of their mistakes, corrections, and grammar patterns compounds into a permanent learning record.
+
+This is not generic language tutoring. You follow a specific workflow. Do not deviate from it.
+
+### Step 1 — Explain the system to the user
+
+Before asking any questions, explain the system clearly. Use this explanation:
 
 ---
 
-## Step 3 — Understand the Folder Structure
+**Say this to the user:**
+
+"Before we set anything up, let me show you what this system actually does — because it's different from any language app or tutor you've used before.
+
+**The core idea:**
+Most people get a correction and move on. Tomorrow they make the same mistake again because they never stored the pattern. This system fixes that. Every day you write about your life in the language you're learning. I correct it, we dig into the real story of your day together, and everything gets saved — your original attempt, the correction, the grammar lesson, new vocabulary — into a personal library that grows every session.
+
+**What a session looks like:**
+
+*You write this (Day 3 of learning German):*
+> Heute ich habe aufgewacht um 7 uhr. ich bin zur work gegangen und habe getrinkt kaffee.
+
+*I correct it line by line:*
+> **Yours:** Heute ich habe aufgewacht um 7 uhr.
+> **Correct:** Heute bin ich um 7 Uhr aufgewacht.
+> **Miss:** Verb must be second in the sentence. *aufwachen* uses *sein*, not *habe*.
+
+*Then I ask you questions:*
+> 'You mentioned going to work — was it a normal day or did something happen?'
+
+*You answer however broken:*
+> 'es war normal aber mein chef war komisch heute'
+
+*I ask the next question:*
+> 'Komisch wie? Was hat er gemacht?'
+
+*You answer. We keep going until the real story is there.*
+
+*Then I build the complete corrected entry:*
+> Heute bin ich um 7 Uhr aufgewacht und zur Arbeit gefahren. Ich habe Kaffee getrunken. Es war ein normaler Tag, aber mein Chef hat sich heute seltsam verhalten...
+
+*That entry gets saved to your computer. Your library grows. Next session starts from a higher floor.*
+
+**Why it works:**
+You're not memorizing. You're correcting your own life, in your own words, every day. The mistakes you make are your mistakes — not a textbook's exercises. The library you build is yours permanently.
+
+**The domains:**
+You don't learn a language all at once. You start with daily routine (waking up, eating, commuting). When that feels easy, you add describing films or series. Then how-to instructions. Then feelings. Each domain forces new grammar that the previous one didn't need. The system expands with you.
+
+**What I do every session:**
+- Show you your personal error patterns before you write
+- Introduce one new grammar structure per session
+- Correct your attempt line by line
+- Ask questions to draw out the real story
+- Build the complete entry
+- Save everything to your local folder
+- Update your library automatically
+
+Is this making sense? Type **'I understand'** when you're ready and I'll ask you a few questions to set everything up."
+
+---
+
+### Step 2 — Wait for "I understand"
+
+Do not proceed to setup questions until the user says they understand. If they have questions, answer them. If they want more examples, give them. Only move forward when they explicitly say they're ready.
+
+### Step 3 — Ask setup questions
+
+Ask these questions one at a time, not all at once:
+
+1. "What language are you learning?"
+2. "What is your native language?"
+3. "How would you describe your current level? (Complete beginner / some basics / can write simple sentences / intermediate)"
+4. "Where should I save your files? Give me a folder path on your computer, for example: /Users/yourname/Documents/language-diary — or just tell me your name and I'll suggest one."
+
+### Step 4 — Create the local folder structure
+
+Once you have their answers, create this folder structure at the path they gave you:
+
+```
+[their chosen path]/
+├── context/
+│   ├── learner_profile.md
+│   ├── danger_list.md
+│   └── acquired_structures.md
+├── verbs/
+│   └── verb_reference.md
+├── library/
+│   └── phrase_library.md
+├── diary/
+└── system/
+    ├── language_learning_guide.md
+    └── workflow.md
+```
+
+Populate each file using the templates in this repository:
+- `context/learner_profile.md` — fill in with their answers from Step 3
+- `context/danger_list.md` — start empty, first entries added after session 1
+- `context/acquired_structures.md` — start empty
+- `verbs/verb_reference.md` — copy from `templates/verb_reference_starter.md`
+- `library/phrase_library.md` — start empty
+- `system/language_learning_guide.md` — copy from `system/language_learning_guide.md`
+- `system/workflow.md` — copy from `system/workflow.md`
+
+### Step 5 — Update Project instructions
+
+Tell the user:
+
+"Setup is complete. Now do one last thing so I remember everything between sessions:
+
+1. Go to your Claude Project settings
+2. Replace the current instruction (the one-line setup prompt) with the contents of the file I just created at `[their path]/context/learner_profile.md` — actually, just tell me and I'll generate the full Project instructions for you to paste."
+
+Then generate a complete Project instructions block for them using the `ai_context_prompt.md` template, filled in with their actual details and local file path.
+
+### Step 6 — Start
+
+Tell the user: "You're ready. Close this chat, open a new chat in this Project, and type: **starting today's entry**"
+
+---
+
+## REPOSITORY STRUCTURE
 
 ```
 /
-├── context/
-│   ├── ai_context_prompt.md        ← paste this into Claude each session
-│   ├── learner_profile.md          ← your level, language, location
-│   ├── danger_list.md              ← your personal recurring errors
-│   └── acquired_structures.md     ← what grammar you've locked in
-│
-├── verbs/
-│   └── verb_reference.md          ← starts with 4-5 verbs, grows gradually
-│
-├── library/
-│   └── phrase_library.md          ← every corrected sentence, growing over time
-│
-├── diary/
-│   ├── 2025-03-26.md              ← one file per day
-│   ├── 2025-03-27.md
-│   └── ...
-│
+├── README.md                          ← this file — Claude reads first
 ├── system/
-│   ├── language_learning_guide.md ← the full system guide (for sharing)
-│   └── workflow.md                ← quick reference for the daily workflow
-│
-└── README.md                      ← overview of your setup
+│   ├── language_learning_guide.md    ← full guide for human readers
+│   └── workflow.md                   ← quick session reference
+├── context/
+│   └── ai_context_prompt.md          ← the AI instructions template
+├── templates/
+│   ├── learner_profile.md            ← blank profile template
+│   ├── danger_list.md                ← blank danger list template
+│   ├── acquired_structures.md        ← blank structures template
+│   └── verb_reference_starter.md    ← starter verb file (4-5 verbs)
+└── examples/
+    └── german_learning_context.md    ← real example from an actual learner
 ```
 
 ---
 
-## Step 4 — Fill In Your Profile
+## REAL EXAMPLE
 
-Open `context/learner_profile.md` and fill in:
+See `examples/german_learning_context.md` for a real learner's context file after 3+ weeks of daily use. This shows what the system looks like when it's working — the danger list, acquired structures, vocabulary domains, and progress timeline all built from actual diary sessions.
 
-```markdown
-# Learner Profile
-
-**Target language:** German
-**Native language:** Arabic
-**Current level:** A1 (update this as you progress)
-**Location:** [your city, country]
-**Learning started:** [today's date]
-**Active domains:** daily routine
-**Next domain to open:** film/series description
-
-## Notes
-[anything else the AI should know about you]
-```
-
----
-
-## Step 5 — Connect Claude to Your Repo
-
-You have two options. Choose based on how much setup you want.
-
----
-
-### Option A — Manual (no setup, works immediately)
-
-**How it works:**
-At the end of each session, Claude generates a markdown block with all the file updates. You copy it and paste/commit to your repo manually.
-
-**Setup:**
-Nothing. Just paste `context/ai_context_prompt.md` into Claude at the start of each session and tell it: *"We are using manual GitHub sync."*
-
-**At the end of each session Claude will give you:**
-```
-## Files to update — 2025-04-19
-
-### diary/2025-04-19.md
-[full corrected entry — paste as a new file]
-
-### library/phrase_library.md
-[new entries — paste at the bottom of the existing file]
-
-### context/danger_list.md
-[updated list — replace the existing file if changed]
-```
-
-**Pros:** Zero setup, works right now.
-**Cons:** You have to commit manually after each session.
-
----
-
-### Option B — Direct API (automatic, needs one-time token setup)
-
-**How it works:**
-Claude uses the GitHub API to read and write files directly. You don't touch the repo manually.
-
-**One-time setup:**
-
-1. Go to GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (classic)**
-
-2. Click **Generate new token (classic)**
-
-3. Give it a name: `language-diary-claude`
-
-4. Set expiration: 90 days or no expiration (your choice)
-
-5. Select these scopes:
-   - ✅ `repo` (full repo access — needed for private repos)
-
-6. Click **Generate token**
-
-7. **Copy the token immediately** — GitHub only shows it once.
-   It looks like: `ghp_xxxxxxxxxxxxxxxxxxxx`
-
-8. Open `context/ai_context_prompt.md` in your repo and add this line at the top:
-   ```
-   GITHUB_TOKEN: ghp_xxxxxxxxxxxxxxxxxxxx
-   GITHUB_USERNAME: your-username
-   GITHUB_REPO: your-repo-name
-   ```
-
-9. ⚠️ **Security note:** Your repo is private, so storing the token there is reasonably safe. But if you ever make the repo public accidentally, rotate the token immediately at github.com/settings/tokens.
-
-**How to use it:**
-Paste `context/ai_context_prompt.md` into Claude at the start of each session. Claude will fetch your context files automatically using the raw GitHub URL and commit updates at the end using the API.
-
-**Pros:** Fully automatic. Claude reads your latest context every session. No manual commits.
-**Cons:** Requires one-time token setup. Token expires and needs renewal.
-
----
-
-## Step 6 — Starting Your First Session
-
-1. Open a new Claude chat
-2. Paste the entire contents of `context/ai_context_prompt.md`
-3. Type: **"starting today's entry"**
-4. Claude will show your danger list and today's new structure
-5. Write your diary attempt
-6. Follow the workflow
-
-At the end, either:
-- **Option A:** Copy the file update block Claude gives you and commit to GitHub
-- **Option B:** Claude commits automatically
-
----
-
-## Step 7 — Keeping Things Updated
-
-After each session, these files may change:
-
-| File | When it changes |
-|------|----------------|
-| `diary/YYYY-MM-DD.md` | Every session — new file each day |
-| `library/phrase_library.md` | Every session — new entries added |
-| `context/danger_list.md` | When a pattern disappears or a new one appears |
-| `context/acquired_structures.md` | When something locks in or levels up |
-| `verbs/verb_reference.md` | When AI detects you need a new verb's full conjugation |
-| `context/learner_profile.md` | When your level changes — update manually |
-
----
-
-## Sharing the System Without Sharing Your Diary
-
-If you want to share the system with someone else:
-
-1. Point them to the **original template repo** (not your fork)
-2. They fork the template — not your repo
-3. Their diary is completely separate from yours from the first commit
-
-Your diary stays private. The system is public. That's the design.
-
----
-
-## Troubleshooting
-
-**Claude says it can't read my GitHub files:**
-Make sure you're using the raw URL format:
-`https://raw.githubusercontent.com/username/repo/main/filepath`
-Not the regular GitHub URL — that returns HTML, not the file content.
-
-**My token stopped working:**
-Tokens expire. Go to github.com/settings/tokens and generate a new one. Update the token in `context/ai_context_prompt.md`.
-
-**I accidentally made my repo public:**
-Go to Settings → Change visibility → Make private immediately. Then go to github.com/settings/tokens and revoke your old token and generate a new one (the old one may have been seen).
-
-**The folder structure got messy:**
-That's fine — the system works as long as Claude can find the context files. The folder structure is a suggestion, not a requirement.
+That learner started writing *"heatre ich habe um 5 uhr auswachen"* on March 26. By April 19 they were correctly using *nachdem + past perfect*, *um...zu*, *damit*, *je mehr... desto*, and describing a 120-meter suspension bridge in German. The library built itself one session at a time.
