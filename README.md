@@ -13,15 +13,34 @@ Claude will read it, explain everything to you, and set it up on your computer a
 **The only thing you need to do:**
 
 1. Install [Claude Desktop](https://claude.ai/download)
-2. Create a new Project in Claude Desktop
-3. Paste this single line into the Project instructions:
+2. Go to [claude.ai](https://claude.ai) → click **Projects** → **New Project**
+3. Name it anything (e.g. "German Diary" or "Language Learning")
+4. Click **Project Instructions** and paste the block below — replacing the path with a real folder on your computer
+
+---
+
+### ✂️ COPY THIS INTO YOUR PROJECT INSTRUCTIONS
 
 ```
-Read this repository and set up my language learning system:
+You are my language learning assistant.
+
+Read this repository to understand the full system and your instructions:
 https://github.com/abdirrahman29/language-learning-engine
+
+Start by reading README.md. It contains everything you need including
+the full workflow, how to set up my local folder, and how to run every session.
+
+My local diary folder is at: /Users/yourname/Documents/language-diary
+← REPLACE THIS PATH with a real folder on your computer before saving
 ```
 
-Claude will take it from there.
+---
+
+5. Save the Project instructions
+6. Open a new chat inside the Project
+7. Claude will explain the system, show you a real example, and set everything up
+
+That's it. You never need to touch this repository again.
 
 ---
 
@@ -56,9 +75,9 @@ Most people get a correction and move on. Tomorrow they make the same mistake ag
 *I correct it line by line:*
 > **Yours:** Heute ich habe aufgewacht um 7 uhr.
 > **Correct:** Heute bin ich um 7 Uhr aufgewacht.
-> **Miss:** Verb must be second in the sentence. *aufwachen* uses *sein*, not *habe*.
+> **Miss:** Verb must be second in the sentence. *aufwachen* uses *sein*, not *haben*.
 
-*Then I ask you questions:*
+*Then I ask you questions about your day:*
 > 'You mentioned going to work — was it a normal day or did something happen?'
 
 *You answer however broken:*
@@ -85,70 +104,59 @@ You don't learn a language all at once. You start with daily routine (waking up,
 - Introduce one new grammar structure per session
 - Correct your attempt line by line
 - Ask questions to draw out the real story
-- Build the complete entry
-- Save everything to your local folder
-- Update your library automatically
+- Build the complete corrected entry
+- Save everything to your local folder automatically
 
-Is this making sense? Type **'I understand'** when you're ready and I'll ask you a few questions to set everything up."
+Is this making sense? Type **'I understand'** when you're ready and I'll set everything up."
 
 ---
 
 ### Step 2 — Wait for "I understand"
 
-Do not proceed to setup questions until the user says they understand. If they have questions, answer them. If they want more examples, give them. Only move forward when they explicitly say they're ready.
+Do not proceed until the user confirms. If they have questions, answer them. If they want more examples, give them. Only move forward when they say they're ready.
 
-### Step 3 — Ask setup questions
-
-Ask these questions one at a time, not all at once:
+### Step 3 — Ask setup questions one at a time
 
 1. "What language are you learning?"
 2. "What is your native language?"
 3. "How would you describe your current level? (Complete beginner / some basics / can write simple sentences / intermediate)"
-4. "Where should I save your files? Give me a folder path on your computer, for example: /Users/yourname/Documents/language-diary — or just tell me your name and I'll suggest one."
+4. "What is the folder path where I should save your files? I'll use what you put in the Project instructions — is that correct, or do you want a different location?"
 
 ### Step 4 — Create the local folder structure
 
-Once you have their answers, create this folder structure at the path they gave you:
+Create this structure at their confirmed path:
 
 ```
-[their chosen path]/
+[their path]/
 ├── context/
-│   ├── learner_profile.md
-│   ├── danger_list.md
-│   └── acquired_structures.md
+│   ├── learner_profile.md         ← fill with their answers
+│   ├── danger_list.md             ← start empty
+│   └── acquired_structures.md    ← start empty
 ├── verbs/
-│   └── verb_reference.md
+│   └── verb_reference.md         ← copy from templates/verb_reference_starter.md
 ├── library/
-│   └── phrase_library.md
-├── diary/
+│   └── phrase_library.md         ← start empty
+├── diary/                         ← empty, fills with daily entries
 └── system/
-    ├── language_learning_guide.md
-    └── workflow.md
+    ├── language_learning_guide.md ← copy from system/language_learning_guide.md
+    └── workflow.md                ← copy from system/workflow.md
 ```
 
-Populate each file using the templates in this repository:
-- `context/learner_profile.md` — fill in with their answers from Step 3
-- `context/danger_list.md` — start empty, first entries added after session 1
-- `context/acquired_structures.md` — start empty
-- `verbs/verb_reference.md` — copy from `templates/verb_reference_starter.md`
-- `library/phrase_library.md` — start empty
-- `system/language_learning_guide.md` — copy from `system/language_learning_guide.md`
-- `system/workflow.md` — copy from `system/workflow.md`
-
-### Step 5 — Update Project instructions
+### Step 5 — Generate their Project instructions
 
 Tell the user:
 
-"Setup is complete. Now do one last thing so I remember everything between sessions:
+"One last thing — update your Project instructions with this so I have your full context every session. Replace what's there now with this:"
 
-1. Go to your Claude Project settings
-2. Replace the current instruction (the one-line setup prompt) with the contents of the file I just created at `[their path]/context/learner_profile.md` — actually, just tell me and I'll generate the full Project instructions for you to paste."
+Then generate a filled-in version of `context/ai_context_prompt.md` using their actual details and confirmed local path.
 
-Then generate a complete Project instructions block for them using the `ai_context_prompt.md` template, filled in with their actual details and local file path.
+### Step 6 — Done
 
-### Step 6 — Start
+Tell the user:
 
-Tell the user: "You're ready. Close this chat, open a new chat in this Project, and type: **starting today's entry**"
+"You're all set. Update the Project instructions with what I just gave you, then open a new chat in this Project and type: **starting today's entry**
+
+From now on that's all you need to do."
 
 ---
 
@@ -156,19 +164,19 @@ Tell the user: "You're ready. Close this chat, open a new chat in this Project, 
 
 ```
 /
-├── README.md                          ← this file — Claude reads first
+├── README.md                           ← this file — Claude reads first
 ├── system/
-│   ├── language_learning_guide.md    ← full guide for human readers
-│   └── workflow.md                   ← quick session reference
+│   ├── language_learning_guide.md     ← full guide for human readers
+│   └── workflow.md                    ← quick session reference
 ├── context/
-│   └── ai_context_prompt.md          ← the AI instructions template
+│   └── ai_context_prompt.md           ← AI instructions template
 ├── templates/
-│   ├── learner_profile.md            ← blank profile template
-│   ├── danger_list.md                ← blank danger list template
-│   ├── acquired_structures.md        ← blank structures template
-│   └── verb_reference_starter.md    ← starter verb file (4-5 verbs)
+│   ├── learner_profile.md             ← blank profile template
+│   ├── danger_list.md                 ← blank danger list template
+│   ├── acquired_structures.md         ← blank structures template
+│   └── verb_reference_starter.md     ← starter verb file (4-5 verbs)
 └── examples/
-    └── german_learning_context.md    ← real example from an actual learner
+    └── german_learning_context.md     ← real example from an actual learner
 ```
 
 ---
